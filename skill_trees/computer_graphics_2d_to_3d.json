@@ -1,0 +1,700 @@
+{
+  "format_version": "0.1",
+  "tree_id": "computer_graphics_2d_to_3d",
+  "name": "Computer Graphics: From 2D to 3D",
+  "description": "Podstawowa ścieżka nauki grafiki komputerowej w C++ z SDL3 i własnym rendererem CPU.",
+  "language": "pl",
+  "groups": [
+    {
+      "id": "math",
+      "name": "Mathematical Foundations"
+    },
+    {
+      "id": "2d",
+      "name": "2D Graphics"
+    },
+    {
+      "id": "3d",
+      "name": "3D Foundations"
+    },
+    {
+      "id": "rendering",
+      "name": "Software Rendering"
+    }
+  ],
+  "mastery_scale": {
+    "0": "Unknown",
+    "1": "Familiarity",
+    "2": "Understanding",
+    "3": "Application",
+    "4": "Proficiency",
+    "5": "Mastery"
+  },
+  "progress_defaults": {
+    "mastery": 0,
+    "xp": 0,
+    "project_completed": false
+  },
+  "nodes": [
+    {
+      "id": "coordinates",
+      "name": "Coordinate Systems",
+      "group": "2d",
+      "type": "knowledge",
+      "difficulty": 1,
+      "description": "Współrzędne ekranowe, początek układu, kierunki osi i jednostki pikselowe.",
+      "prerequisites": [],
+      "target_mastery": 2,
+      "mastery_challenge": {
+        "target_level": 2,
+        "criteria": [
+          "Wyjaśnij różnicę między typowym układem matematycznym a układem ekranowym.",
+          "Wyznacz pozycję obiektu względem środka okna."
+        ]
+      }
+    },
+    {
+      "id": "vectors_2d",
+      "name": "2D Vectors",
+      "group": "math",
+      "type": "knowledge",
+      "difficulty": 2,
+      "description": "Wektory 2D, długość, normalizacja, dodawanie, mnożenie przez skalar i iloczyn skalarny.",
+      "prerequisites": [],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Oblicz długość i znormalizuj niezerowy wektor.",
+          "Oblicz pozycję po przesunięciu oraz iloczyn skalarny dwóch wektorów."
+        ]
+      }
+    },
+    {
+      "id": "sdl_drawing",
+      "name": "SDL3 Drawing",
+      "group": "2d",
+      "type": "skill",
+      "difficulty": 1,
+      "description": "Tworzenie okna i renderowanie podstawowych figur za pomocą SDL3.",
+      "prerequisites": [
+        {
+          "node_id": "coordinates",
+          "kind": "hard",
+          "min_mastery": 2
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Wyświetl prostokąt i linię w oknie SDL3.",
+          "Poprawnie wyczyść i zaprezentuj klatkę."
+        ]
+      }
+    },
+    {
+      "id": "game_loop",
+      "name": "Game Loop",
+      "group": "2d",
+      "type": "knowledge",
+      "difficulty": 1,
+      "description": "Pętla zdarzeń, aktualizacja stanu, renderowanie i zakończenie programu.",
+      "prerequisites": [],
+      "target_mastery": 2,
+      "mastery_challenge": {
+        "target_level": 2,
+        "criteria": [
+          "Wyjaśnij role obsługi zdarzeń, aktualizacji i renderowania oraz wskaż te etapy we własnym kodzie."
+        ]
+      }
+    },
+    {
+      "id": "delta_time",
+      "name": "Delta Time",
+      "group": "2d",
+      "type": "knowledge",
+      "difficulty": 2,
+      "description": "Czas pomiędzy aktualizacjami, FPS, jednostki czasu i prędkości.",
+      "prerequisites": [
+        {
+          "node_id": "game_loop",
+          "kind": "hard",
+          "min_mastery": 2
+        }
+      ],
+      "target_mastery": 2,
+      "mastery_challenge": {
+        "target_level": 2,
+        "criteria": [
+          "Wyjaśnij, dlaczego ruch o stałą liczbę pikseli na klatkę zależy od FPS.",
+          "Oblicz przesunięcie dla zadanej prędkości i czasu w sekundach."
+        ]
+      }
+    },
+    {
+      "id": "movement",
+      "name": "Frame-independent Movement",
+      "group": "2d",
+      "type": "skill",
+      "difficulty": 2,
+      "description": "Aktualizacja pozycji na podstawie prędkości i upływu czasu.",
+      "prerequisites": [
+        {
+          "node_id": "delta_time",
+          "kind": "hard",
+          "min_mastery": 2
+        },
+        {
+          "node_id": "vectors_2d",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "sdl_drawing",
+          "kind": "hard",
+          "min_mastery": 3
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Zaimplementuj ruch position += velocity * dt.",
+          "Sprawdź, czy bez kolizji obiekt przebywa porównywalną drogę w tym samym czasie przy dwóch różnych limitach FPS."
+        ]
+      }
+    },
+    {
+      "id": "input",
+      "name": "Input Handling",
+      "group": "2d",
+      "type": "skill",
+      "difficulty": 1,
+      "description": "Obsługa klawiatury oraz rozróżnienie zdarzeń i stanu klawiszy.",
+      "prerequisites": [
+        {
+          "node_id": "game_loop",
+          "kind": "hard",
+          "min_mastery": 2
+        },
+        {
+          "node_id": "sdl_drawing",
+          "kind": "soft",
+          "min_mastery": 3
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Steruj ruchem obiektu klawiszami.",
+          "Rozróżnij pojedyncze naciśnięcie od przytrzymania klawisza."
+        ]
+      }
+    },
+    {
+      "id": "collision_detection",
+      "name": "2D Collision Detection",
+      "group": "2d",
+      "type": "skill",
+      "difficulty": 2,
+      "description": "Wykrywanie przecięć AABB, okręgów oraz granic okna.",
+      "prerequisites": [
+        {
+          "node_id": "coordinates",
+          "kind": "hard",
+          "min_mastery": 2
+        },
+        {
+          "node_id": "vectors_2d",
+          "kind": "hard",
+          "min_mastery": 3
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Zaimplementuj test przecięcia dwóch AABB i dwóch okręgów.",
+          "Sprawdź przypadki rozłączne, styczne i nakładające się."
+        ]
+      }
+    },
+    {
+      "id": "collision_response",
+      "name": "2D Collision Response",
+      "group": "2d",
+      "type": "skill",
+      "difficulty": 3,
+      "description": "Prosta odpowiedź na kolizję ze ścianą: odbicie, normalna i korekta penetracji.",
+      "prerequisites": [
+        {
+          "node_id": "collision_detection",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "movement",
+          "kind": "hard",
+          "min_mastery": 3
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Odbij poruszający się obiekt od ścian okna.",
+          "Skoryguj położenie po penetracji, aby uniknąć uwięzienia obiektu za ścianą."
+        ]
+      }
+    },
+    {
+      "id": "bouncing_balls",
+      "name": "Bouncing Balls",
+      "group": "2d",
+      "type": "project",
+      "difficulty": 3,
+      "description": "Pierwszy mini-projekt: animacja wielu kul odbijających się od granic okna. Kolizje między kulami są opcjonalne.",
+      "prerequisites": [
+        {
+          "node_id": "collision_response",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "sdl_drawing",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "input",
+          "kind": "soft",
+          "min_mastery": 3
+        }
+      ],
+      "completion_criteria": [
+        "Wyświetl kilka niezależnie poruszających się kul.",
+        "Użyj delta time i odbicia od granic okna.",
+        "Sprawdź działanie przy różnych FPS."
+      ]
+    },
+    {
+      "id": "matrices",
+      "name": "Matrix Mathematics",
+      "group": "math",
+      "type": "knowledge",
+      "difficulty": 3,
+      "description": "Mnożenie macierzy przez wektor i przez macierz, składanie przekształceń.",
+      "prerequisites": [],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Oblicz iloczyn macierzy i wektora oraz dwóch małych macierzy.",
+          "Pokaż na przykładzie, że kolejność składania przekształceń ma znaczenie."
+        ]
+      }
+    },
+    {
+      "id": "transforms_2d",
+      "name": "2D Transformations",
+      "group": "2d",
+      "type": "skill",
+      "difficulty": 3,
+      "description": "Translacja, obrót, skala i współrzędne jednorodne w 2D.",
+      "prerequisites": [
+        {
+          "node_id": "matrices",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "vectors_2d",
+          "kind": "hard",
+          "min_mastery": 3
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Przekształć punkty wielokąta za pomocą macierzy 3×3.",
+          "Zademonstruj różnicę pomiędzy obrotem przed translacją i po translacji."
+        ]
+      }
+    },
+    {
+      "id": "vectors_3d",
+      "name": "3D Vectors",
+      "group": "math",
+      "type": "knowledge",
+      "difficulty": 2,
+      "description": "Wektory przestrzenne, iloczyn skalarny i wektorowy, normalizacja.",
+      "prerequisites": [
+        {
+          "node_id": "vectors_2d",
+          "kind": "hard",
+          "min_mastery": 3
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Oblicz iloczyn skalarny i wektorowy dwóch wektorów.",
+          "Wyznacz jednostkowy wektor prostopadły do płaszczyzny wyznaczonej przez dwa niewspółliniowe wektory."
+        ]
+      }
+    },
+    {
+      "id": "transforms_3d",
+      "name": "3D Transformations",
+      "group": "3d",
+      "type": "skill",
+      "difficulty": 3,
+      "description": "Model space, world space, macierze 4×4, translacja, rotacja i skala.",
+      "prerequisites": [
+        {
+          "node_id": "matrices",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "vectors_3d",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "transforms_2d",
+          "kind": "soft",
+          "min_mastery": 3
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Przekształć wierzchołki sześcianu macierzą modelu.",
+          "Złóż translację, obrót i skalę oraz wyjaśnij przyjętą konwencję."
+        ]
+      }
+    },
+    {
+      "id": "camera",
+      "name": "Camera & View Space",
+      "group": "3d",
+      "type": "skill",
+      "difficulty": 3,
+      "description": "Pozycja i orientacja kamery, przejście ze współrzędnych świata do przestrzeni kamery.",
+      "prerequisites": [
+        {
+          "node_id": "transforms_3d",
+          "kind": "hard",
+          "min_mastery": 3
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Zbuduj lub zastosuj macierz widoku.",
+          "Pokaż, że przesunięcie kamery zmienia współrzędne nieruchomego obiektu w przestrzeni widoku."
+        ]
+      }
+    },
+    {
+      "id": "projection",
+      "name": "3D Projection",
+      "group": "3d",
+      "type": "skill",
+      "difficulty": 3,
+      "description": "Rzut ortograficzny i perspektywiczny, współrzędne jednorodne i dzielenie perspektywiczne.",
+      "prerequisites": [
+        {
+          "node_id": "camera",
+          "kind": "hard",
+          "min_mastery": 3
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Zaimplementuj rzut perspektywiczny punktów przed kamerą.",
+          "Wyjaśnij, dlaczego odległe obiekty wyglądają na mniejsze i czym różni się rzut ortograficzny."
+        ]
+      }
+    },
+    {
+      "id": "viewport",
+      "name": "Viewport Mapping",
+      "group": "3d",
+      "type": "skill",
+      "difficulty": 2,
+      "description": "Mapowanie współrzędnych po projekcji (NDC) na piksele ekranu.",
+      "prerequisites": [
+        {
+          "node_id": "projection",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "coordinates",
+          "kind": "hard",
+          "min_mastery": 2
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Przekształć środek i narożniki NDC na odpowiednie punkty okna.",
+          "Uwzględnij kierunek osi Y i rozmiar viewportu."
+        ]
+      }
+    },
+    {
+      "id": "wireframe",
+      "name": "Wireframe Renderer",
+      "group": "3d",
+      "type": "project",
+      "difficulty": 3,
+      "description": "Projekt renderera krawędziowego; na tym etapie obiekty pozostają przed płaszczyzną near.",
+      "prerequisites": [
+        {
+          "node_id": "viewport",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "sdl_drawing",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "movement",
+          "kind": "soft",
+          "min_mastery": 3
+        }
+      ],
+      "completion_criteria": [
+        "Wyświetl obracający się sześcian jako linie.",
+        "Zastosuj transformacje modelu, widoku, projekcji oraz viewportu.",
+        "Zmieniaj położenie kamery i obserwuj efekt."
+      ]
+    },
+    {
+      "id": "meshes",
+      "name": "Triangle Meshes",
+      "group": "rendering",
+      "type": "knowledge",
+      "difficulty": 2,
+      "description": "Reprezentacja siatki przez wierzchołki i indeksy trójkątów, kolejność wierzchołków.",
+      "prerequisites": [
+        {
+          "node_id": "vectors_3d",
+          "kind": "hard",
+          "min_mastery": 3
+        }
+      ],
+      "target_mastery": 2,
+      "mastery_challenge": {
+        "target_level": 2,
+        "criteria": [
+          "Wyjaśnij działanie indexed mesh.",
+          "Przedstaw czworokąt jako dwa trójkąty z konsekwentną kolejnością wierzchołków."
+        ]
+      }
+    },
+    {
+      "id": "clipping",
+      "name": "Near-plane Clipping",
+      "group": "rendering",
+      "type": "skill",
+      "difficulty": 4,
+      "description": "Przycinanie trójkątów względem płaszczyzny near w przestrzeni kamery przed dzieleniem perspektywicznym.",
+      "prerequisites": [
+        {
+          "node_id": "projection",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "meshes",
+          "kind": "hard",
+          "min_mastery": 2
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Przytnij trójkąt przecinający płaszczyznę near.",
+          "Odrzuć trójkąt całkowicie poza tą płaszczyzną po niewidocznej stronie.",
+          "Sprawdź, że wynik nie zawiera wierzchołków za płaszczyzną near."
+        ]
+      }
+    },
+    {
+      "id": "rasterization",
+      "name": "Triangle Rasterization",
+      "group": "rendering",
+      "type": "skill",
+      "difficulty": 4,
+      "description": "Zamiana trójkąta ekranowego na pokryte piksele, funkcje krawędziowe lub współrzędne barycentryczne.",
+      "prerequisites": [
+        {
+          "node_id": "viewport",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "meshes",
+          "kind": "hard",
+          "min_mastery": 2
+        },
+        {
+          "node_id": "vectors_2d",
+          "kind": "hard",
+          "min_mastery": 3
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Samodzielnie wypełnij trójkąt pikselami w buforze CPU.",
+          "Ogranicz zakres iteracji do granic bufora.",
+          "Sprawdź trójkąty o obu orientacjach oraz przypadek zdegenerowany."
+        ]
+      }
+    },
+    {
+      "id": "depth_buffer",
+      "name": "Depth Buffer",
+      "group": "rendering",
+      "type": "skill",
+      "difficulty": 4,
+      "description": "Bufor głębokości i rozstrzyganie widoczności pikseli.",
+      "prerequisites": [
+        {
+          "node_id": "rasterization",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "projection",
+          "kind": "hard",
+          "min_mastery": 3
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Dodaj bufor głębokości resetowany przed każdą klatką.",
+          "Renderuj nakładające się trójkąty w różnej kolejności z takim samym wynikiem dla różnych głębokości.",
+          "Użyj głębokości zgodnej z przyjętą projekcją, np. interpolowanego z NDC."
+        ]
+      }
+    },
+    {
+      "id": "normals",
+      "name": "Surface Normals",
+      "group": "rendering",
+      "type": "skill",
+      "difficulty": 2,
+      "description": "Normalne ścian trójkątów i konsekwencje kolejności ich wierzchołków.",
+      "prerequisites": [
+        {
+          "node_id": "vectors_3d",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "meshes",
+          "kind": "hard",
+          "min_mastery": 2
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Wyznacz jednostkową normalną niezdegenerowanego trójkąta iloczynem wektorowym.",
+          "Pokaż wpływ odwrócenia kolejności wierzchołków na kierunek normalnej."
+        ]
+      }
+    },
+    {
+      "id": "flat_shading",
+      "name": "Flat Shading",
+      "group": "rendering",
+      "type": "skill",
+      "difficulty": 3,
+      "description": "Proste oświetlenie kierunkowe z jednolitym kolorem dla każdego trójkąta.",
+      "prerequisites": [
+        {
+          "node_id": "normals",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "rasterization",
+          "kind": "hard",
+          "min_mastery": 3
+        }
+      ],
+      "target_mastery": 3,
+      "mastery_challenge": {
+        "target_level": 3,
+        "criteria": [
+          "Oblicz natężenie światła za pomocą max(0, dot(N, L)), używając znormalizowanych wektorów w tej samej przestrzeni.",
+          "Wyświetl trójkąty o różnych orientacjach z odpowiednią jasnością."
+        ]
+      }
+    },
+    {
+      "id": "software_renderer",
+      "name": "3D Software Renderer",
+      "group": "rendering",
+      "type": "project",
+      "difficulty": 4,
+      "description": "Końcowy mini-projekt: własny renderer trójkątów na CPU, SDL3 służy do prezentacji bufora i obsługi okna.",
+      "prerequisites": [
+        {
+          "node_id": "clipping",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "depth_buffer",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "flat_shading",
+          "kind": "hard",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "movement",
+          "kind": "soft",
+          "min_mastery": 3
+        },
+        {
+          "node_id": "input",
+          "kind": "soft",
+          "min_mastery": 3
+        }
+      ],
+      "completion_criteria": [
+        "Wyświetl obracający się sześcian lub prostą siatkę z wypełnionymi trójkątami.",
+        "Zastosuj transformacje modelu, widoku, projekcji i viewportu.",
+        "Obsłuż near-plane clipping, bufor głębokości i flat shading.",
+        "Zademonstruj poprawne zasłanianie powierzchni oraz ruch kamery."
+      ]
+    }
+  ]
+}
